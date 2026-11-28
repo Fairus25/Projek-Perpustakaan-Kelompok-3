@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CategoryController;
 
 // Route untuk tamu (belum login)
 Route::middleware('guest')->group(function () {
@@ -19,8 +20,8 @@ Route::post('/logout', [AuthController::class, 'logout'])
 // Route untuk Admin & Petugas (wajib login)
 Route::middleware('auth')->group(function () {
     Route::get('/', fn () => redirect()->route('dashboard'));
-
-    // Placeholder sementara sampai DashboardController dibuat oleh Rizal
+    Route::resource('categories', CategoryController::class)->except('show');
+    
 Route::get('/dashboard', function () {
         $user = Auth::user();
 

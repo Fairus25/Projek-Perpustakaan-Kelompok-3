@@ -40,7 +40,7 @@ Route::get('/dashboard', function () {
 
     // --- BAGIAN RIZAL (feat/borrowing-dashboard) ---
        Route::resource('borrowings', BorrowingController::class)->only(['index', 'create', 'store', 'show']);
-    // Route::patch('borrowings/{borrowing}/return', [BorrowingController::class, 'returnBook'])->name('borrowings.return');
+       Route::patch('borrowings/{borrowing}/return', [BorrowingController::class, 'returnBook'])->name('borrowings.return');
 });
 
 // Route khusus ADMIN

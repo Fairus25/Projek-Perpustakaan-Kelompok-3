@@ -83,4 +83,39 @@ class BorrowingController extends Controller
 
         return view('borrowings.show', compact('borrowing'));
     }
+
+    public function returnBook(Borrowing $borrowing)
+    {
+    DB::transaction(function () use ($borrowing) {
+        // Kunci baris transaksi, lalu baca ulang statusnya dari database
+        $current = Borrowing::whereKey($borrowing->id)
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        // Anti-ganda: transaksi yang sudah dikembalikan ditolak
+        if ($current->status === 'returned') {
+            throw ValidationException::withMessages([
+                'borrowing' => 'Transaksi ini sudah dikembalikan sebelumnya.',
+            ]);
+        }
+
+        $current->update([
+            'returned_at' => now()->toDateString(),
+            'status'      => 'returned',
+        ]);
+
+        // Kunci baris buku, lalu tambah stok masing-masing +1
+        $books = Book::whereIn('id', $current->books()->pluck('books.id'))
+            ->lockForUpdate()
+            ->get();
+
+        foreach ($books as $book) {
+            $book->increment('stock');
+        }
+    });
+
+    return redirect()
+        ->route('borrowings.index')
+        ->with('success', 'Buku berhasil dikembalikan.');
+    }
 }

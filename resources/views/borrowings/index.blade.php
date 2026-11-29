@@ -10,8 +10,14 @@
 <table class="table table-bordered table-striped">
     <thead>
         <tr>
-            <th>#</th><th>Anggota</th><th>Petugas</th><th>Buku</th>
-            <th>Tgl Pinjam</th><th>Jatuh Tempo</th><th>Status</th><th>Aksi</th>
+            <th>#</th>
+            <th>Anggota</th>
+            <th>Petugas</th>
+            <th>Buku</th>
+            <th>Tgl Pinjam</th>
+            <th>Jatuh Tempo</th>
+            <th>Status</th>
+            <th>Aksi</th>
         </tr>
     </thead>
     <tbody>
@@ -28,7 +34,17 @@
                     {{ $b->status }}
                 </span>
             </td>
-            <td><a href="{{ route('borrowings.show', $b) }}" class="btn btn-sm btn-info">Detail</a></td>
+            <td>
+                <a href="{{ route('borrowings.show', $b) }}" class="btn btn-sm btn-info">Detail</a>
+                @if ($b->status === 'borrowed')
+                    <form action="{{ route('borrowings.return', $b) }}" method="POST" class="d-inline"
+                          onsubmit="return confirm('Kembalikan semua buku pada transaksi ini?')">
+                        @csrf
+                        @method('PATCH')
+                        <button type="submit" class="btn btn-sm btn-success">Kembalikan</button>
+                    </form>
+                @endif
+            </td>
         </tr>
         @empty
         <tr><td colspan="8" class="text-center">Belum ada transaksi.</td></tr>

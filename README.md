@@ -165,18 +165,6 @@ Pengujian fungsional manual dilakukan terhadap 15 skenario: proteksi halaman, lo
 
 Seluruh pengembangan dilakukan pada branch masing-masing dan digabungkan ke `main` melalui Pull Request. Bukti kontribusi dapat diperiksa dengan `git shortlog -sn`.
 
-## Screenshot
-
-> Tambahkan screenshot ke folder `docs/screenshots/` lalu tautkan di sini.
-
-<!--
-![Login](docs/screenshots/login.png)
-![Dashboard](docs/screenshots/dashboard.png)
-![Buku](docs/screenshots/books.png)
-![Anggota](docs/screenshots/members.png)
-![Peminjaman](docs/screenshots/borrowings.png)
--->
-
 ## Lisensi
 
 Proyek ini dibuat untuk keperluan akademik.

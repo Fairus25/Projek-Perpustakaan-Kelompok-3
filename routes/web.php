@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BorrowingController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -38,7 +39,7 @@ Route::get('/dashboard', function () {
     // Route::resource('members', MemberController::class);
 
     // --- BAGIAN RIZAL (feat/borrowing-dashboard) ---
-    // Route::resource('borrowings', BorrowingController::class)->only(['index', 'create', 'store', 'show']);
+       Route::resource('borrowings', BorrowingController::class)->only(['index', 'create', 'store', 'show']);
     // Route::patch('borrowings/{borrowing}/return', [BorrowingController::class, 'returnBook'])->name('borrowings.return');
 });
 

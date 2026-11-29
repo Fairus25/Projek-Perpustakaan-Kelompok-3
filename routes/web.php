@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BorrowingController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -22,16 +23,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/', fn () => redirect()->route('dashboard'));
 
     // Placeholder sementara sampai DashboardController dibuat oleh Rizal
-Route::get('/dashboard', function () {
-        $user = Auth::user();
-
-        return 'Login berhasil sebagai <b>' . $user->name . '</b> (' . $user->role . ').'
-            . '<br><br><a href="/users">Buka Manajemen User (Khusus Admin)</a>'
-            . '<form action="' . route('logout') . '" method="POST" style="margin-top:12px;">'
-            . csrf_field()
-            . '<button type="submit">Logout</button>'
-            . '</form>';
-    })->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // --- BAGIAN HAKIM (feat/master-data) ---
     // Route::resource('categories', CategoryController::class)->except('show');

@@ -1,58 +1,182 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Informasi Perpustakaan Sederhana
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web pengelolaan perpustakaan berbasis **Laravel 13** yang dibuat sebagai Final Project (UAS) mata kuliah **Pemrograman Web Framework (SYS61645)**, S1 Sistem Informasi, Universitas Singaperbangsa Karawang.
 
-## About Laravel
+## Identitas Kelompok
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Keterangan | Isi |
+|---|---|
+| Nama Kelompok | Kelompok 3 |
+| Mata Kuliah | Pemrograman Web Framework (SYS61645) |
+| Program Studi | S1 Sistem Informasi, Universitas Singaperbangsa Karawang |
+| Dosen Pengampu | Billy Ibrahim Hasbi, S.Kom., M.Kom. |
+| Repository | https://github.com/Fairus25/Projek-Perpustakaan-Kelompok-3 |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| No | Nama | NPM |
+|---|---|---|
+| 1 | Muhammad Imam Tamaam | 2410631250079 |
+| 2 | Fairus Hakim Haramain | 2410631250091 |
+| 3 | Rizal Ardiansyah | 2410631250074 |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Deskripsi Aplikasi
 
-## Learning Laravel
+Aplikasi ini membantu petugas perpustakaan mengelola data kategori, buku, anggota, serta transaksi peminjaman dan pengembalian buku. Akses ke aplikasi dibatasi dengan autentikasi dan pembagian peran (**Admin** dan **Petugas**). Satu transaksi peminjaman dapat memuat beberapa buku sekaligus, dengan stok yang berkurang saat dipinjam dan bertambah saat dikembalikan.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Fitur Aplikasi
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Modul | Fitur |
+|---|---|
+| Authentication | Login, logout, proteksi halaman (hanya pengguna login) |
+| User Management (Admin) | Lihat, tambah, ubah, hapus pengguna, menentukan role |
+| Kategori | List, tambah, ubah, hapus (ditolak jika masih memiliki buku) |
+| Buku | List, detail, tambah, ubah, hapus, menentukan kategori |
+| Anggota | List, detail (beserta riwayat peminjaman), tambah, ubah, hapus |
+| Peminjaman | Pinjam banyak buku sekaligus, jatuh tempo otomatis 7 hari, stok berkurang otomatis |
+| Pengembalian | Catat tanggal kembali, status menjadi `returned`, stok bertambah, anti pengembalian ganda |
+| Dashboard | Jumlah judul buku, total stok buku, jumlah anggota, jumlah peminjaman yang sedang berjalan |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Hak Akses (RBAC)
 
-## Agentic Development
+| Fitur | Admin | Petugas |
+|---|---|---|
+| Login dan logout | Ya | Ya |
+| Dashboard | Ya | Ya |
+| Melihat dan mengelola kategori | Ya | Ya |
+| Mengelola buku | Ya | Ya |
+| Mengelola anggota | Ya | Ya |
+| Mengelola peminjaman dan pengembalian | Ya | Ya |
+| Mengelola akun pengguna | Ya | Tidak (HTTP 403) |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Pembatasan dilakukan di sisi server menggunakan middleware `auth`, `RoleMiddleware` (alias `role`), dan Gate `manage-users`, bukan hanya dengan menyembunyikan menu.
+
+## Teknologi yang Digunakan
+
+- PHP 8.3
+- Laravel 13
+- MySQL / MariaDB
+- Composer 2.10
+- Blade Template, Eloquent ORM
+- Bootstrap 5 (CDN)
+- Git dan GitHub
+
+## Persyaratan Sistem
+
+- PHP 8.3 atau lebih baru
+- Composer
+- MySQL atau MariaDB (contoh: XAMPP, Laragon)
+- Git
+- Browser modern
+
+## Instalasi dan Konfigurasi
 
 ```bash
-composer require laravel/boost --dev
+# 1. Clone repository
+git clone https://github.com/Fairus25/Projek-Perpustakaan-Kelompok-3.git
+cd Projek-Perpustakaan-Kelompok-3
 
-php artisan boost:install
+# 2. Instal dependensi
+composer install
+
+# 3. Salin file environment dan buat application key
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buat database kosong bernama `Projek_Perpustakaan_Kelompok_3`, lalu sesuaikan `.env`:
 
-## Contributing
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=Projek_Perpustakaan_Kelompok_3
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Jalankan migrasi, seeder, dan server:
 
-## Code of Conduct
+```bash
+php artisan migrate --seed
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Buka `http://127.0.0.1:8000` di browser.
 
-## Security Vulnerabilities
+## Akun Demo
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Akun berikut dibuat oleh `UserSeeder` hanya untuk keperluan demonstrasi di lingkungan lokal.
 
-## License
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@example.com | password123 |
+| Petugas | petugas@example.com | password123 |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+> Jangan memakai kredensial ini pada lingkungan produksi.
+
+## Struktur Basis Data
+
+| Tabel | Kolom Utama |
+|---|---|
+| `users` | id, name, email (unique), password (hash), role (`admin` / `petugas`, default `petugas`), timestamps |
+| `categories` | id, name (unique), timestamps |
+| `books` | id, title, author, year, stock (default 0), category_id (FK), timestamps |
+| `members` | id, name, email (nullable, unique), phone, address (nullable), timestamps |
+| `borrowings` | id, user_id (FK), member_id (FK), borrowed_at, due_date, returned_at (nullable), status (default `borrowed`), timestamps |
+| `borrowing_details` | id, borrowing_id (FK), book_id (FK), timestamps. Unik pada pasangan `borrowing_id` + `book_id` |
+
+### Relasi
+
+| Relasi | Jenis | Aturan Hapus |
+|---|---|---|
+| Category - Book | One-to-Many | `restrictOnDelete` |
+| User - Borrowing | One-to-Many | `restrictOnDelete` |
+| Member - Borrowing | One-to-Many | `restrictOnDelete` |
+| Borrowing - Book | Many-to-Many melalui `borrowing_details` | `borrowing_id` cascade, `book_id` restrict |
+
+## Aturan Bisnis
+
+- Peminjaman wajib memilih anggota dan minimal satu buku.
+- Buku dengan stok 0 tidak tampil di form peminjaman dan tidak dapat dipinjam.
+- Transaksi peminjaman dijalankan dalam `DB::transaction()` dengan `lockForUpdate()`. Jika satu buku bermasalah, seluruh transaksi dibatalkan (rollback) dan stok buku lain tidak berkurang.
+- Jatuh tempo otomatis 7 hari dari tanggal peminjaman.
+- Pengembalian mengisi `returned_at`, mengubah status menjadi `returned`, dan menambah stok setiap buku. Transaksi yang sudah dikembalikan tidak dapat diproses ulang.
+- Kategori, buku, dan anggota yang masih memiliki relasi (buku atau riwayat peminjaman) tidak dapat dihapus.
+- Admin tidak dapat menghapus akunnya sendiri, dan pengguna yang pernah mencatat peminjaman tidak dapat dihapus.
+
+## Asumsi Sistem
+
+1. Setiap buku dalam satu transaksi dipinjam sebanyak **1 eksemplar**, karena tabel `borrowing_details` tidak memiliki kolom `quantity`.
+2. Pengembalian dilakukan **untuk seluruh buku** dalam satu transaksi sekaligus.
+3. Fitur denda keterlambatan tidak termasuk dalam cakupan proyek.
+4. Role hanya bernilai `admin` atau `petugas`. Role ditentukan oleh admin melalui User Management.
+
+## Pengujian
+
+Pengujian fungsional manual dilakukan terhadap 15 skenario: proteksi halaman, login, data master, validasi form, peminjaman, detail, dashboard, pengembalian, anti pengembalian ganda, rollback saat stok habis, otorisasi petugas (HTTP 403), akses admin, proteksi hapus data terpakai, dan logout. Seluruh skenario berstatus **Pass**.
+
+## Pembagian Tugas
+
+| Anggota | Branch | Tanggung Jawab |
+|---|---|---|
+| Muhammad Imam Tamaam | `feat/auth-users` | Fondasi database (migration, model, seeder), autentikasi, RoleMiddleware, Gate `manage-users`, User Management |
+| Fairus Hakim Haramain | `feat/master-data` | Layout utama (Bootstrap 5), CRUD Kategori, CRUD Buku, CRUD Anggota |
+| Rizal Ardiansyah | `feat/borrowing-dashboard` | Transaksi peminjaman, pengembalian, dashboard statistik |
+| Semua anggota | `docs/laporan` | Cross-testing, README, laporan PDF, presentasi |
+
+Seluruh pengembangan dilakukan pada branch masing-masing dan digabungkan ke `main` melalui Pull Request. Bukti kontribusi dapat diperiksa dengan `git shortlog -sn`.
+
+## Screenshot
+
+> Tambahkan screenshot ke folder `docs/screenshots/` lalu tautkan di sini.
+
+<!--
+![Login](docs/screenshots/login.png)
+![Dashboard](docs/screenshots/dashboard.png)
+![Buku](docs/screenshots/books.png)
+![Anggota](docs/screenshots/members.png)
+![Peminjaman](docs/screenshots/borrowings.png)
+-->
+
+## Lisensi
+
+Proyek ini dibuat untuk keperluan akademik.

@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\MemberController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -19,9 +22,12 @@ Route::post('/logout', [AuthController::class, 'logout'])
 // Route untuk Admin & Petugas (wajib login)
 Route::middleware('auth')->group(function () {
     Route::get('/', fn () => redirect()->route('dashboard'));
+    Route::resource('categories', CategoryController::class)->except('show');
+    Route::resource('books', BookController::class);
+    Route::resource('members', MemberController::class);
 
     // Placeholder sementara sampai DashboardController dibuat oleh Rizal
-Route::get('/dashboard', function () {
+    Route::get('/dashboard', function () {
         $user = Auth::user();
 
         return 'Login berhasil sebagai <b>' . $user->name . '</b> (' . $user->role . ').'
@@ -31,11 +37,6 @@ Route::get('/dashboard', function () {
             . '<button type="submit">Logout</button>'
             . '</form>';
     })->name('dashboard');
-
-    // --- BAGIAN HAKIM (feat/master-data) ---
-    // Route::resource('categories', CategoryController::class)->except('show');
-    // Route::resource('books', BookController::class);
-    // Route::resource('members', MemberController::class);
 
     // --- BAGIAN RIZAL (feat/borrowing-dashboard) ---
     // Route::resource('borrowings', BorrowingController::class)->only(['index', 'create', 'store', 'show']);

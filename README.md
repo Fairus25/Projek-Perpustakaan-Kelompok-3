@@ -45,7 +45,7 @@ Aplikasi ini membantu petugas perpustakaan mengelola data kategori, buku, anggot
 | Mengelola buku | Ya | Ya |
 | Mengelola anggota | Ya | Ya |
 | Mengelola peminjaman dan pengembalian | Ya | Ya |
-| Mengelola akun pengguna | Ya | Tidak (HTTP 403) |
+| Mengelola akun pengguna | Ya | Tidak |
 
 Pembatasan dilakukan di sisi server menggunakan middleware `auth`, `RoleMiddleware` (alias `role`), dan Gate `manage-users`, bukan hanya dengan menyembunyikan menu.
 
